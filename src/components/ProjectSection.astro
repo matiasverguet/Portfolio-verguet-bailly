@@ -6,7 +6,7 @@
    - "images"       : grille d'images seule
    - "moitie"       : section en demi-largeur (le parent en place deux côte à côte)
    - "liste"        : liste à puces avec un début en gras (Résultats & compétences)
-   Options : cadre (images dans des cartes blanches), fonds (couleur de carte par image),
+   Options : cadre (images dans des cartes blanches), fonds (couleur de carte par image), colonnes,
    meme_hauteur (images toutes à la même hauteur),
    couleurs (charte), images_bas,
    legende, liens (plusieurs boutons) ou lien (un seul bouton). */
@@ -26,8 +26,9 @@ const texte: string[] = section.texte ?? [];
 // Boutons de la section : « liens » (plusieurs) ou l'ancien champ « lien » (un seul)
 const liens = (section.liens ?? (section.lien ? [section.lien] : [])).filter((l: any) => l?.url);
 
-// Nombre de colonnes de la grille d'images : 1, 2 ou 3 selon le nombre d'images
-const colonnes = ["", "sm:grid-cols-1", "sm:grid-cols-2", "sm:grid-cols-3"][Math.min(images.length, 3)] ?? "sm:grid-cols-3";
+// Nombre de colonnes de la grille d'images : 1, 2 ou 3 selon le nombre d'images,
+// ou imposé par l'option « colonnes » (ex. 2 pour des doubles pages, trop petites sur 3 colonnes)
+const colonnes = ["", "sm:grid-cols-1", "sm:grid-cols-2", "sm:grid-cols-3"][section.colonnes ?? Math.min(images.length, 3)] ?? "sm:grid-cols-3";
 
 // Couleur du texte sur une pastille de couleur : blanc sur fond foncé, noir sur fond clair.
 // On calcule la luminosité de la couleur (formule classique : 0,299 R + 0,587 G + 0,114 B).

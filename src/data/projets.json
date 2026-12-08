@@ -490,5 +490,121 @@
         "titre": "Résultats & Compétences acquises"
       }
     ]
+  },
+  {
+    "id": "lemag19n01hiver",
+    "slug": "le-mag-19",
+    "titre": "LE MAG 19",
+    "ordre": 6,
+    "sous_titre": "Magazine du 19, Centre régional d'art contemporain de Montbéliard — Exercice MMI",
+    "categorie": "Édition / Print",
+    "logo_outil": "",
+    "tags": [
+      "Édition",
+      "Print",
+      "2026"
+    ],
+    "contexte": "Exercice de BUT MMI 2e année (TP R309 / SAE 302) : concevoir un magazine pour un vrai lieu culturel du territoire, le 19, Centre régional d'art contemporain de Montbéliard, de la ligne éditoriale jusqu'au PDF imprimeur.",
+    "objectif": "Créer un magazine gratuit et grand public qui donne envie de pousser la porte du 19 : 16 pages A4, en bichromie (noir + un ton direct), en respectant l'identité visuelle du lieu.",
+    "role": "Ligne éditoriale · Brief créa · Chemin de fer · Direction artistique · Mise en page · Photos sur place · Rédaction",
+    "outils": "Affinity",
+    "visuel_carte": "carte_lemag19n01.webp",
+    "couverture": "carte_lemag19n01.webp",
+    "galerie": [
+      "couverture_4e_lemag19n01.webp",
+      "edito_sommaire_lemag19n01.webp",
+      "dossier_lemag19n01.webp",
+      "oeuvres_lemag19n01.webp",
+      "carnet_de_visite_lemag19n01.webp",
+      "patrimoine_hors_les_murs_lemag19n01.webp",
+      "coulisses_residences_lemag19n01.webp",
+      "box_agenda_lemag19n01.webp"
+    ],
+    "sections": [
+      {
+        "titre": "Le brief",
+        "mise_en_page": "image-texte",
+        "images": [
+          "couverture-4e"
+        ],
+        "texte": [
+          "L'art contemporain intimide : beaucoup d'habitants de l'agglo ne connaissent pas le 19 ou pensent qu'il « n'est pas pour eux ». Les supports existants (invitations, dossiers de presse) parlent surtout aux initiés. Il manquait un support grand public qui raconte la programmation.",
+          "J'ai donc imaginé LE MAG 19 comme un guide de visite gratuit, avec une promesse simple : « L'art contemporain, ça se vit à deux pas de chez vous. » Une parution par exposition, diffusée au 19, dans les médiathèques, les cinémas, l'IUT et les lycées.",
+          "Le contenu suit trois piliers : Voir (les expositions et les œuvres), Comprendre (les coulisses du lieu et le lien avec le patrimoine) et Participer (visites, ateliers, agenda)."
+        ]
+      },
+      {
+        "titre": "Une direction artistique bichrome",
+        "mise_en_page": "texte-images",
+        "couleurs": [
+          {
+            "hex": "#E65037",
+            "rgb": "230, 80, 55",
+            "cmjn": "0, 79, 76, 0 %"
+          },
+          {
+            "hex": "#111111",
+            "rgb": "17, 17, 17",
+            "cmjn": "0, 0, 0, 100 %"
+          },
+          {
+            "hex": "#FFFFFF",
+            "rgb": "255, 255, 255",
+            "cmjn": "0, 0, 0, 0 %"
+          }
+        ],
+        "texte": [
+          "Le magazine reprend l'identité du 19, que j'ai relevée sur son site : elle est déjà bichrome. La contrainte de l'exercice collait donc à l'image du client. Le rouge 19 est imprimé en ton direct (Pantone 7417 C), avec le noir : deux encres seulement.",
+          "Les titres sont en Beastly, la police du site du 19, et le texte en Space Grotesk, une linéale gratuite au même esprit « machine à écrire ». Les photos passent en monochrome rouge et noir, les dessins détourés sont posés sur des aplats rouges avec un grain façon risographie, et des filets noirs découpent les infos en bandeaux : rubrique, {lieu}, dates.",
+          "Le dossier s'ouvre en double page : à gauche, la page rouge avec le titre géant et le cimier du blason de Montbéliard, point de départ de l'exposition ; à droite, la page blanche avec la grande photo et le texte sur la grille de 3 colonnes."
+        ],
+        "images_bas": [
+          "dossier"
+        ]
+      },
+      {
+        "titre": "Les 16 pages",
+        "mise_en_page": "images",
+        "colonnes": 2,
+        "images": [
+          "edito-sommaire",
+          "oeuvres",
+          "carnet-de-visite",
+          "patrimoine-hors-les-murs",
+          "coulisses-residences",
+          "box-agenda"
+        ]
+      },
+      {
+        "titre": "Pensé pour être imprimé autrement",
+        "mise_en_page": "texte-images",
+        "texte": [
+          "Deux encres au lieu de quatre : moins d'encre, moins de plaques et moins de calages chez l'imprimeur. Les grands aplats rouges sont réservés aux pages fortes (couverture, dossier, rubriques) et le grain de texture les allège.",
+          "Pour la fabrication, je prévois un format A4 standard de 16 pages (imposition sans chutes), un papier recyclé non pelliculé, une reliure à deux agrafes sans colle et un imprimeur local labellisé Imprim'Vert. Les visuels viennent du dossier de presse du 19, complétés par mes photos prises lors d'une seule visite sur place."
+        ]
+      },
+      {
+        "titre": "Résultats & Compétences acquises",
+        "mise_en_page": "liste",
+        "liste": [
+          {
+            "gras": "Penser un magazine en entier",
+            "texte": "Ligne éditoriale, brief créa, chemin de fer, puis maquette : chaque rubrique a sa place et son rôle dans les 16 pages."
+          },
+          {
+            "gras": "Travailler avec une identité existante",
+            "texte": "Reprendre la charte d'un vrai lieu (couleurs, polices, codes graphiques) et la décliner sur un nouveau support sans la trahir."
+          },
+          {
+            "gras": "Mise en page professionnelle",
+            "texte": "Gabarits, grille de 3 colonnes, styles de paragraphe et pagination automatique sur Affinity, export PDF imprimeur en bichromie."
+          },
+          {
+            "gras": "Éco-conception",
+            "texte": "Faire des choix graphiques et de fabrication qui réduisent l'impact du magazine, de l'encre au papier et à la diffusion."
+          }
+        ]
+      }
+    ]
   }
 ]
