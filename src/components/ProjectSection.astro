@@ -6,12 +6,14 @@
    - "images"       : grille d'images seule
    - "moitie"       : section en demi-largeur (le parent en place deux côte à côte)
    - "liste"        : liste à puces avec un début en gras (Résultats & compétences)
+   - "livre"        : magazine feuilletable, les pages tournent en 3D (images = les pages dans l'ordre)
    Options : cadre (images dans des cartes blanches), fonds (couleur de carte par image), colonnes,
    meme_hauteur (images toutes à la même hauteur),
    couleurs (charte), images_bas,
    legende, liens (plusieurs boutons) ou lien (un seul bouton). */
 import PbImage from "./PbImage.astro";
 import Agrandir from "./Agrandir.astro";
+import Livre from "./Livre.astro";
 
 interface Props {
   section: any;
@@ -103,6 +105,9 @@ const fond = (nom: string) => (section.fonds?.[nom] ? `background-color: ${secti
       </div>
     )
   }
+
+  <!-- ===== Magazine feuilletable ===== -->
+  {mise === "livre" && <Livre pages={images} titre={projet} />}
 
   <!-- ===== Couleurs de la charte ===== -->
   {

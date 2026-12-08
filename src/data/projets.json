@@ -512,13 +512,23 @@
     "couverture": "carte_lemag19n01.webp",
     "galerie": [
       "couverture_4e_lemag19n01.webp",
-      "edito_sommaire_lemag19n01.webp",
       "dossier_lemag19n01.webp",
-      "oeuvres_lemag19n01.webp",
-      "carnet_de_visite_lemag19n01.webp",
-      "patrimoine_hors_les_murs_lemag19n01.webp",
-      "coulisses_residences_lemag19n01.webp",
-      "box_agenda_lemag19n01.webp"
+      "page_01_lemag19n01.webp",
+      "page_02_lemag19n01.webp",
+      "page_03_lemag19n01.webp",
+      "page_04_lemag19n01.webp",
+      "page_05_lemag19n01.webp",
+      "page_06_lemag19n01.webp",
+      "page_07_lemag19n01.webp",
+      "page_08_lemag19n01.webp",
+      "page_09_lemag19n01.webp",
+      "page_10_lemag19n01.webp",
+      "page_11_lemag19n01.webp",
+      "page_12_lemag19n01.webp",
+      "page_13_lemag19n01.webp",
+      "page_14_lemag19n01.webp",
+      "page_15_lemag19n01.webp",
+      "page_16_lemag19n01.webp"
     ],
     "sections": [
       {
@@ -564,15 +574,24 @@
       },
       {
         "titre": "Les 16 pages",
-        "mise_en_page": "images",
-        "colonnes": 2,
+        "mise_en_page": "livre",
         "images": [
-          "edito-sommaire",
-          "oeuvres",
-          "carnet-de-visite",
-          "patrimoine-hors-les-murs",
-          "coulisses-residences",
-          "box-agenda"
+          "page-01",
+          "page-02",
+          "page-03",
+          "page-04",
+          "page-05",
+          "page-06",
+          "page-07",
+          "page-08",
+          "page-09",
+          "page-10",
+          "page-11",
+          "page-12",
+          "page-13",
+          "page-14",
+          "page-15",
+          "page-16"
         ]
       },
       {

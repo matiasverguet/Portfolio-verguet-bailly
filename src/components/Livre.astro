@@ -1,0 +1,244 @@
+---
+/* Magazine feuilletable : les pages tournent en 3D, comme un vrai magazine imprimé.
+   Utilisé par ProjectSection quand section.mise_en_page vaut "livre".
+
+   Principe :
+   - Le magazine est fait de feuilles. Chaque feuille a 2 faces : le recto (page impaire, à droite)
+     et le verso (page paire, qu'on découvre à gauche une fois la feuille tournée).
+     Feuille 1 = pages 1 et 2, feuille 2 = pages 3 et 4… 16 pages = 8 feuilles.
+   - Toutes les feuilles sont posées sur la moitié droite et pivotent autour de la reliure (bord gauche) :
+     rotateY(0) = pas encore tournée, rotateY(-180deg) = tournée, à gauche.
+   - backface-visibility: hidden cache la face qui est de dos : on voit le recto, puis le verso.
+   - Fermé sur la couverture (ou sur la 4e), le magazine ne fait qu'une page de large :
+     on le décale d'un quart pour qu'il reste centré.
+   - On tourne les pages en cliquant dessus, avec les flèches (boutons ou clavier) ou en glissant le doigt. */
+import { Image } from "astro:assets";
+
+interface Props {
+  pages: { nom: string; url: any }[]; // dans l'ordre : page 1, page 2…
+  titre: string; // nom du projet, pour le texte alternatif
+}
+
+const { pages, titre } = Astro.props;
+
+// Regroupe les pages 2 par 2 : [recto, verso]
+const feuilles: { nom: string; url: any }[][] = [];
+for (let i = 0; i < pages.length; i += 2) feuilles.push(pages.slice(i, i + 2));
+
+const alt = (index: number) => `${titre} — page ${index + 1}`;
+---
+
+<div data-livre class="livre-scene mt-[min(3vw,43px)]" tabindex="0" aria-roledescription="magazine feuilletable" aria-label={`${titre}, ${pages.length} pages`}>
+  <div data-livre-corps class="livre" data-etat="debut" style={`--n: ${feuilles.length}`}>
+    {
+      feuilles.map((feuille, i) => (
+        <div data-feuille class="feuille" style={`--i: ${i}`}>
+          {feuille.map((page, j) => (
+            <div class:list={["face", j === 0 ? "recto" : "verso"]}>
+              {page.url ? (
+                <Image src={page.url} alt={alt(i * 2 + j)} widths={[480, 760, 990]} sizes="(min-width: 1100px) 520px, 48vw" loading="lazy" draggable="false" class="size-full object-cover" />
+              ) : (
+                <div class="grid size-full place-items-center p-4 text-center text-sm text-folder-dark">Image manquante : {page.nom}.webp</div>
+              )}
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <!-- Commandes -->
+  <div class="mt-[min(3vw,36px)] flex items-center justify-center gap-4">
+    <button type="button" data-livre-precedent class="grid size-11 place-items-center rounded-full border border-ink text-xl transition-colors hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30" aria-label="Page précédente">
+      <span aria-hidden="true">←</span>
+    </button>
+    <p data-livre-compteur aria-live="polite" class="min-w-[11em] text-center text-[clamp(0.9rem,1.1vw,1rem)] font-semibold">Couverture</p>
+    <button type="button" data-livre-suivant class="grid size-11 place-items-center rounded-full border border-ink text-xl transition-colors hover:bg-ink hover:text-white disabled:pointer-events-none disabled:opacity-30" aria-label="Page suivante">
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+  <p class="mt-2 text-center text-sm opacity-60">Cliquez sur une page pour la tourner</p>
+</div>
+
+<style>
+  .livre-scene {
+    outline-offset: 8px;
+  }
+
+  /* Le magazine ouvert : deux pages A4 côte à côte (420 × 297 mm) */
+  .livre {
+    position: relative;
+    /* aussi large que possible, mais toujours en entier dans la hauteur de l'écran (avec les boutons) */
+    width: min(100%, 66rem, calc((100svh - 13rem) * 420 / 297));
+    aspect-ratio: 420 / 297;
+    margin-inline: auto;
+    perspective: 2800px; /* profondeur de la 3D : plus c'est petit, plus l'effet est fort */
+    transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.2, 1);
+    touch-action: pan-y; /* on garde le défilement vertical, le glissement horizontal tourne les pages */
+    user-select: none;
+  }
+  /* Fermé : une seule page visible, recentrée */
+  .livre[data-etat="debut"] {
+    transform: translateX(-25%);
+  }
+  .livre[data-etat="fin"] {
+    transform: translateX(25%);
+  }
+
+  /* Une feuille : posée sur la moitié droite, elle pivote autour de la reliure (son bord gauche) */
+  .feuille {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.1s cubic-bezier(0.45, 0.05, 0.2, 1);
+    /* Pile de droite : la 1re feuille au-dessus */
+    z-index: calc(var(--n) - var(--i));
+    cursor: pointer;
+  }
+  .feuille.tournee {
+    transform: rotateY(-180deg);
+    /* Pile de gauche : la dernière feuille tournée au-dessus */
+    z-index: calc(var(--i) + 1);
+  }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #fff;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.35);
+  }
+  .verso {
+    transform: rotateY(180deg);
+  }
+
+  /* Ombre de la reliure : la page s'assombrit un peu près du pli, comme du papier qui se courbe */
+  .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .recto::after {
+    background: linear-gradient(to right, rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.06) 6%, transparent 14%);
+  }
+  .verso::after {
+    background: linear-gradient(to left, rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.06) 6%, transparent 14%);
+  }
+  /* Pendant qu'elle tourne, la feuille prend une ombre de plus en plus marquée vers le milieu du geste */
+  .face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to right, rgb(0 0 0 / 0.25), transparent 60%);
+    opacity: 0;
+  }
+  .verso::before {
+    background: linear-gradient(to left, rgb(0 0 0 / 0.25), transparent 60%);
+  }
+  .en-cours .face::before {
+    animation: ombre-tour 1.1s ease-in-out;
+  }
+  @keyframes ombre-tour {
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .livre,
+    .feuille {
+      transition: none;
+    }
+    .en-cours .face::before {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-livre]").forEach((scene) => {
+    const livre = scene.querySelector<HTMLElement>("[data-livre-corps]")!;
+    const feuilles = [...scene.querySelectorAll<HTMLElement>("[data-feuille]")];
+    const compteur = scene.querySelector<HTMLElement>("[data-livre-compteur]")!;
+    const precedent = scene.querySelector<HTMLButtonElement>("[data-livre-precedent]")!;
+    const suivant = scene.querySelector<HTMLButtonElement>("[data-livre-suivant]")!;
+    const total = feuilles.length;
+    let tournees = 0; // nombre de feuilles déjà tournées
+    let ordre = 100; // la feuille qui tourne passe au-dessus de toutes les autres
+
+    function afficher() {
+      livre.dataset.etat = tournees === 0 ? "debut" : tournees === total ? "fin" : "ouvert";
+      compteur.textContent =
+        tournees === 0 ? "Couverture" : tournees === total ? "4e de couverture" : `Pages ${tournees * 2} – ${tournees * 2 + 1}`;
+      precedent.disabled = tournees === 0;
+      suivant.disabled = tournees === total;
+    }
+
+    // Tourne une feuille : pendant le mouvement elle passe au premier plan,
+    // puis reprend sa place dans sa pile (z-index du CSS) une fois arrivée.
+    function tourner(feuille: HTMLElement, versLaGauche: boolean) {
+      feuille.style.zIndex = String(ordre++);
+      feuille.classList.add("en-cours");
+      feuille.classList.toggle("tournee", versLaGauche);
+    }
+
+    feuilles.forEach((feuille) =>
+      feuille.addEventListener("transitionend", (e) => {
+        if (e.target !== feuille || e.propertyName !== "transform") return;
+        feuille.style.zIndex = "";
+        feuille.classList.remove("en-cours");
+      })
+    );
+
+    function avancer() {
+      if (tournees < total) tourner(feuilles[tournees++], true), afficher();
+    }
+    function reculer() {
+      if (tournees > 0) tourner(feuilles[--tournees], false), afficher();
+    }
+
+    suivant.addEventListener("click", avancer);
+    precedent.addEventListener("click", reculer);
+
+    // Clic sur une page : à droite on avance, à gauche on recule
+    let glisse = false;
+    livre.addEventListener("click", (e) => {
+      if (glisse) return;
+      const feuille = (e.target as HTMLElement).closest<HTMLElement>("[data-feuille]");
+      if (!feuille) return;
+      feuille.classList.contains("tournee") ? reculer() : avancer();
+    });
+
+    // Glisser le doigt (ou la souris) vers la gauche ou la droite
+    let departX: number | null = null;
+    livre.addEventListener("pointerdown", (e) => {
+      departX = e.clientX;
+      glisse = false;
+    });
+    livre.addEventListener("pointerup", (e) => {
+      if (departX === null) return;
+      const ecart = e.clientX - departX;
+      departX = null;
+      if (Math.abs(ecart) < 40) return;
+      glisse = true; // le clic qui suit ce geste ne doit pas tourner une 2e page
+      ecart < 0 ? avancer() : reculer();
+    });
+
+    // Flèches du clavier quand le magazine a le focus
+    scene.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") avancer(), e.preventDefault();
+      if (e.key === "ArrowLeft") reculer(), e.preventDefault();
+    });
+
+    afficher();
+  });
+</script>
