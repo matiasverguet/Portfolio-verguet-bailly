@@ -74,12 +74,25 @@ const imagePartage = new URL(image, Astro.site);
          (événement pagereveal). Navigateurs sans support : il ne fait rien.
          Seule la carte du projet ouvert (ou quitté) garde son view-transition-name : sinon toutes
          les autres cartes de la liste resteraient figées par-dessus la nouvelle page pendant l'animation. -->
-    <!-- Écran de chargement (Loader.astro) : déjà vu pendant cette visite → on le cache
-         avant même l'affichage de la page, pour qu'il ne clignote pas. -->
+    <!-- Écran de chargement (Loader.astro) : seulement quand on arrive sur le site.
+         On le cache (avant même l'affichage de la page, pour qu'il ne clignote pas) si :
+         - on vient d'une autre page du site (lien interne : l'adresse d'où l'on vient est sur le même site) ;
+         - ou le site a été vu il y a moins de 30 minutes (date gardée dans localStorage, partagée entre
+           les onglets : ouvrir un projet dans un nouvel onglet ne relance pas l'écran).
+         Chaque page vue repousse ce délai. -->
     <script is:inline>
-      try {
-        if (sessionStorage.getItem("mvb-charge")) document.documentElement.classList.add("deja-charge");
-      } catch {}
+      (function () {
+        let deja = false;
+        try {
+          deja = !!document.referrer && new URL(document.referrer).origin === location.origin;
+        } catch {}
+        try {
+          const vu = Number(localStorage.getItem("mvb-charge"));
+          if (vu && Date.now() - vu < 30 * 60 * 1000) deja = true;
+          localStorage.setItem("mvb-charge", String(Date.now()));
+        } catch {}
+        if (deja) document.documentElement.classList.add("deja-charge");
+      })();
     </script>
     <!-- Sans JavaScript, l'écran ne pourrait jamais disparaître : on le cache -->
     <noscript><style>[data-loader] { display: none !important; }</style></noscript>

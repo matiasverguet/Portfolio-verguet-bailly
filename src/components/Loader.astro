@@ -15,7 +15,8 @@
      sinon le début (les poignées qui s'écartent) se jouerait avant d'être visible.
    - Si la connexion est lente, le logo reste de face jusqu'à ce que tout soit chargé
      (7 s au maximum depuis le début).
-   - Une seule fois par visite (sessionStorage) : en changeant de page, pas de nouvel écran.
+   - Seulement en arrivant sur le site : pas en passant d'une page à l'autre, ni dans un
+     nouvel onglet ouvert dans les 30 minutes (test dans Layout.astro).
    - Le relief 3D est fait en CSS, sans librairie : COUCHES copies du logo empilées
      en profondeur (translateZ), de la plus claire (fond) à la plus foncée (face avant).
    - « Réduire les animations » : rien ne bouge, l'écran disparaît en fondu dès que tout est chargé.
@@ -227,12 +228,7 @@ const poignees = ["-top-1.5 -left-1.5", "-top-1.5 -right-1.5", "-bottom-1.5 -lef
   const loader = document.querySelector<HTMLElement>("[data-loader]");
 
   if (loader && !document.documentElement.classList.contains("deja-charge")) {
-    try {
-      sessionStorage.setItem("mvb-charge", "1");
-    } catch {
-      // navigation privée stricte : l'écran s'affichera à chaque page, ce n'est pas grave
-    }
-
+    // (la date de visite est enregistrée dans Layout.astro, avant l'affichage de la page)
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const PAUSE = 500; // temps passé avec le logo arrêté de face avant de partir
     const MAX = 7000; // durée maximale de l'écran, même si tout n'est pas chargé
